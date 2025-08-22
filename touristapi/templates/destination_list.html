@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Tourist Destinations</h1>
+
+<form method="get" action="{% url 'destination_search' %}">
+    <input type="text" name="q" placeholder="Search destinations..." value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+</form>
+
+<!-- <a href="{% url 'destination_create' %}">➕ Add Destination</a> -->
+
+<div>
+{% for d in destinations %}
+    <div style="margin:15px; padding:10px; border:1px solid #ccc; border-radius:8px;">
+        <b>{{ d.place_name }}</b> ({{ d.state }}, {{ d.district }}) <br>
+        {{ d.weather }} <br>
+        <a href="{{ d.google_map_link }}" target="_blank">📍 View on Map</a><br>
+
+        <!-- Show images -->
+        {% for img in d.images.all %}
+            <img src="{{ img.image.url }}" width="120">
+        {% empty %}
+            <p>No images available</p>
+        {% endfor %}
+        <br>
+
+        <a href="{% url 'destination_update' d.id %}">✏️ Edit</a>  
+        <a href="{% url 'destination_delete' d.id %}">🗑️ Delete</a>  
+    </div>
+{% empty %}
+    <li>No destinations found.</li>
+{% endfor %}
+</div>
+{% endblock %}
